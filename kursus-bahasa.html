@@ -31,6 +31,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/site-data.js"></script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/course-pricing.css">
 </head>
 
 <body class="bg-background text-on-background font-inter" data-site-root="">
@@ -190,97 +191,65 @@
     <!-- =========================================================
          LEVEL OF LEARNING + COURSES FEE (sumber: brosur)
          ========================================================= -->
-    <section class="py-xxl bg-bg-gray" aria-labelledby="level-heading">
-      <div class="container mx-auto max-w-[1200px] px-6">
-        <div class="text-center mb-16 fade-in">
-          <h2 id="level-heading" class="text-primary text-4xl font-noto font-bold mb-4">Tingkatan Level & Biaya Kursus</h2>
-          <p class="text-on-surface-variant max-w-xl mx-auto">12 level bertahap dari Shokyuu (dasar) hingga Chukyuu (menengah), dibayar per level yang diselesaikan.</p>
-        </div>
-
-        <div class="grid lg:grid-cols-5 gap-8">
-
-          <!-- Level of Learning table -->
-          <div class="lg:col-span-2 bg-white rounded-2xl border border-border-light overflow-hidden fade-in">
-            <div class="px-6 py-4 border-b border-border-light">
-              <h3 class="font-bold text-primary">Level of Learning <span class="text-on-surface-variant font-normal text-sm">(Tingkatan Level Belajar)</span></h3>
+    <section class="course-pricing" id="biaya" aria-labelledby="heading-biaya">
+      <div class="course-wrap">
+        <header class="intro">
+          <h2 id="heading-biaya">Tingkatan Level &amp; Biaya Kursus</h2>
+          <p>Pilih jenis kelas, kategori peserta, dan level JLPT untuk melihat estimasi biaya.</p>
+        </header>
+        <div class="pricing">
+          <div class="pricing-head">
+            <h3 id="judul-tarif">Daftar Harga Bimbel</h3>
+            <div class="filters">
+              <label>Jenis kelas<select id="kelas"></select></label>
+              <label>Kategori peserta<select id="peserta"></select></label>
+              <label>Level JLPT<select id="jlpt"><option>N5</option><option selected>N4</option></select></label>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead class="bg-primary text-white">
-                  <tr>
-                    <th class="px-6 py-3 text-left font-semibold">Level</th>
-                    <th class="px-6 py-3 text-left font-semibold">Unit</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-border-light">
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 12</td><td class="px-6 py-3 text-on-surface-variant">Bab 19 – 24</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 11</td><td class="px-6 py-3 text-on-surface-variant">Bab 13 – 18</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 10</td><td class="px-6 py-3 text-on-surface-variant">Bab 7 – 12</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 9</td><td class="px-6 py-3 text-on-surface-variant">Bab 1 – 6 (Chukyuu)</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 8</td><td class="px-6 py-3 text-on-surface-variant">Bab 44 – 50</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 7</td><td class="px-6 py-3 text-on-surface-variant">Bab 38 – 43</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 6</td><td class="px-6 py-3 text-on-surface-variant">Bab 32 – 37</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 5</td><td class="px-6 py-3 text-on-surface-variant">Bab 26 – 31</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 4</td><td class="px-6 py-3 text-on-surface-variant">Bab 19 – 25</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 3</td><td class="px-6 py-3 text-on-surface-variant">Bab 13 – 18</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 2</td><td class="px-6 py-3 text-on-surface-variant">Bab 7 – 12</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 1</td><td class="px-6 py-3 text-on-surface-variant">Bab 1 – 6 (Shokyuu)</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p id="ringkasan" class="meta" aria-live="polite"></p>
+            <p id="catatan-kelas-grup" class="meta" hidden>Untuk kelas kelompok, konfirmasi apakah tarif berlaku per peserta atau per rombongan.</p>
           </div>
-
-          <!-- Courses Fee: registration/guidebook/deposit + per-level fee -->
-          <div class="lg:col-span-3 flex flex-col gap-8">
-
-            <div class="grid sm:grid-cols-3 gap-4 fade-in">
-              <div class="bg-white rounded-xl border border-border-light p-5 text-center">
-                <p class="text-xs font-bold text-secondary uppercase tracking-label mb-2">Registration Fee <span class="block font-normal normal-case text-on-surface-variant">(Biaya Pendaftaran)</span></p>
-                <p class="text-2xl font-noto font-black text-primary">Rp 100.000</p>
-              </div>
-              <div class="bg-white rounded-xl border border-border-light p-5 text-center">
-                <p class="text-xs font-bold text-secondary uppercase tracking-label mb-2">Guidebook Cost <span class="block font-normal normal-case text-on-surface-variant">(Biaya Buku Panduan)</span></p>
-                <p class="text-2xl font-noto font-black text-primary">Rp 50.000</p>
-              </div>
-              <div class="bg-white rounded-xl border border-border-light p-5 text-center">
-                <p class="text-xs font-bold text-secondary uppercase tracking-label mb-2">Minimal Prepaid Fee <span class="block font-normal normal-case text-on-surface-variant">(Biaya Minimal Deposit)</span></p>
-                <p class="text-2xl font-noto font-black text-primary">10x Sesi</p>
-              </div>
+          <div id="estimasi" class="estimate" aria-live="polite">
+            <div>
+              <h4 id="judul-estimasi"></h4>
+              <output id="total-belajar" class="total" for="kelas peserta jlpt"></output>
+              <p>Termasuk semua bab pada level yang dipilih, pendaftaran, dan buku panduan. Tarif Pre JLPT ditampilkan terpisah.</p>
             </div>
-
-            <div class="bg-white rounded-2xl border border-border-light overflow-hidden fade-in">
-              <div class="px-6 py-4 border-b border-border-light">
-                <h3 class="font-bold text-primary">Courses Fee <span class="text-on-surface-variant font-normal text-sm">(Biaya per Level / Sesi)</span></h3>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-sm">
-                  <thead class="bg-primary text-white">
-                    <tr>
-                      <th class="px-6 py-3 text-left font-semibold">JLPT</th>
-                      <th class="px-6 py-3 text-left font-semibold">Level</th>
-                      <th class="px-6 py-3 text-left font-semibold">Fee / Level / Sesi</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-border-light">
-                    <tr class="hover:bg-surface-container-low transition-colors"><td rowspan="7" class="px-6 py-2.5 font-bold text-tertiary align-middle bg-tertiary/5">N5</td><td class="px-6 py-2.5 text-on-surface-variant">1</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 80.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">2</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 85.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">3</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 90.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">4</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 95.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">5</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 100.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">6</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 105.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">7</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 110.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td rowspan="4" class="px-6 py-2.5 font-bold text-primary align-middle bg-primary/5">N4</td><td class="px-6 py-2.5 text-on-surface-variant">8</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 115.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">9</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 120.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">10</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 125.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">11</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 130.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 font-bold text-secondary align-middle bg-secondary/5">N3</td><td class="px-6 py-2.5 text-on-surface-variant">12</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 135.000</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
+            <dl>
+              <div><dt id="label-subtotal"></dt><dd id="subtotal-level"></dd></div>
+              <div><dt>Pendaftaran</dt><dd data-fee="registration"></dd></div>
+              <div><dt>Buku panduan</dt><dd data-fee="guidebook"></dd></div>
+            </dl>
           </div>
+          <div id="estimasi-bulanan" class="estimate" aria-live="polite" hidden>
+            <div>
+              <h4>Estimasi kelas bulanan</h4>
+              <p>Total untuk level yang dipilih bergantung pada jumlah bulan belajar. Tarif bulanan tiap tahap ada di tabel.</p>
+            </div>
+            <dl>
+              <div><dt>Pendaftaran</dt><dd data-fee="registration"></dd></div>
+              <div><dt>Buku panduan</dt><dd data-fee="guidebook"></dd></div>
+            </dl>
+          </div>
+          <h3 id="judul-rincian" class="detail-title"></h3>
+          <table aria-labelledby="judul-rincian" aria-describedby="ringkasan catatan-kelas-grup">
+            <thead><tr><th scope="col">Tahap</th><th scope="col">Materi</th><th scope="col" id="satuan-tarif" class="module-rate">Tarif per sesi</th><th scope="col" id="kolom-biaya-modul">Total modul</th></tr></thead>
+            <tbody id="tarif"></tbody>
+          </table>
         </div>
+        <dl class="fees" aria-label="Biaya wajib dan pembayaran awal">
+          <div><dt>Pendaftaran wajib</dt><dd data-fee="registration"></dd></div>
+          <div><dt>Buku panduan wajib</dt><dd data-fee="guidebook"></dd></div>
+          <div><dt>Pembayaran awal minimum</dt><dd>10 sesi</dd></div>
+        </dl>
+        <details>
+          <summary>Lihat 12 level belajar dan tarif per sesi</summary>
+          <div class="reference">
+            <table aria-label="Tingkatan belajar dan acuan tarif per sesi">
+              <thead><tr><th scope="col">Level</th><th scope="col">Materi</th><th scope="col">JLPT</th><th scope="col">Tarif per sesi</th></tr></thead>
+              <tbody id="level"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -291,7 +260,7 @@
     <section class="py-xxl bg-white" aria-labelledby="kelas-kecil-heading">
       <div class="container mx-auto max-w-[1200px] px-6">
         <div class="text-center mb-16 fade-in">
-          <h2 id="kelas-kecil-heading" class="text-primary text-4xl font-noto font-bold mb-4">Kelas Kecil</h2>
+          <h2 id="kelas-kecil-heading" class="text-primary text-4xl font-noto font-bold mb-4">Kelas Kecil per Pertemuan</h2>
           <p class="text-on-surface-variant max-w-2xl mx-auto">Biaya Program Bahasa Jepang, Bahasa Indonesia, dan Bahasa Inggris untuk kelas kecil.</p>
         </div>
 
@@ -345,7 +314,7 @@
     <section class="py-xxl bg-bg-gray" aria-labelledby="kelas-reguler-heading">
       <div class="container mx-auto max-w-[1200px] px-6">
         <div class="text-center mb-16 fade-in">
-          <h2 id="kelas-reguler-heading" class="text-primary text-4xl font-noto font-bold mb-4">Kelas Reguler <span class="text-2xl text-on-surface-variant font-inter font-normal">(6–7 Orang)</span></h2>
+          <h2 id="kelas-reguler-heading" class="text-primary text-4xl font-noto font-bold mb-4">Kelas Reguler 2 Jam per Pertemuan <span class="text-2xl text-on-surface-variant font-inter font-normal">(6–7 Orang)</span></h2>
           <p class="text-on-surface-variant max-w-2xl mx-auto">Biaya program bahasa Jepang kelas reguler menggunakan buku ajar Minna no Nihongo 1.</p>
         </div>
 
@@ -607,6 +576,20 @@
       </div>
     </section>
 
+    <section id="dokumentasi" class="course-gallery" aria-labelledby="judul-galeri">
+      <div class="course-wrap">
+        <h2 id="judul-galeri">Dokumentasi Kelas</h2>
+        <p class="gallery-hint">Pilih foto untuk memperbesar.</p>
+        <div class="gallery">
+          <button type="button"><img loading="lazy" src="images/course-gallery/latihan-kelas.jpg" alt="Pengajar mendampingi peserta mengerjakan latihan di kelas"></button>
+          <button type="button"><img loading="lazy" src="images/course-gallery/suasana-kelas.jpg" alt="Suasana belajar bersama di ruang kelas"></button>
+          <button type="button"><img loading="lazy" src="images/course-gallery/foto-bersama.jpg" alt="Foto bersama peserta dan pengajar di ruang kelas"></button>
+          <button type="button"><img loading="lazy" src="images/course-gallery/pendampingan.jpg" alt="Peserta mengerjakan latihan bersama pengajar"></button>
+          <button type="button"><img loading="lazy" src="images/course-gallery/peserta-dan-pengajar.jpg" alt="Peserta dan pengajar berfoto bersama di depan papan tulis"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- =========================================================
          ACHIEVEMENT  -  daftar program in-house/expatriat yang sudah
          berjalan (sumber: brosur)
@@ -702,6 +685,18 @@
     </section>
 
   </main>
+  <dialog class="course-photo-viewer" id="viewer" aria-labelledby="caption">
+    <form class="viewer-controls" method="dialog">
+      <span id="caption" aria-live="polite"></span>
+      <button autofocus>Tutup</button>
+    </form>
+    <img id="active-photo" alt="">
+    <div class="viewer-controls">
+      <button type="button" id="prev">Sebelumnya</button>
+      <span id="counter"></span>
+      <button type="button" id="next">Berikutnya</button>
+    </div>
+  </dialog>
 
   <div id="site-footer"></div>
 
@@ -764,5 +759,6 @@
 
   <script src="js/header-loader.js?v=20260914-berita"></script>
 
+  <script src="js/course-pricing.js"></script>
 </body>
 </html>

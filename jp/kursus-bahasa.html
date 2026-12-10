@@ -12,8 +12,8 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kursus Bahasa Jepang | PT. Ichikara</title>
-  <meta name="description" content="Kursus bahasa Jepang bertahap 12 level, dari JLPT N5 sampai N3. Tersedia kelas privat, semi privat, grup kecil, reguler, hingga kelas in-house untuk perusahaan.">
+  <title>日本語教育 | PT. Ichikara</title>
+  <meta name="description" content="個人・法人向けの日本語教育。初級からJLPT対策まで、全12レベルのカリキュラムをご用意しています。">
   <link rel="canonical" href="https://www.ichikara.co.id/jp/kursus-bahasa.html">
   <link rel="alternate" hreflang="id" href="https://www.ichikara.co.id/kursus-bahasa.html">
   <link rel="alternate" hreflang="ja" href="https://www.ichikara.co.id/jp/kursus-bahasa.html">
@@ -31,6 +31,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="../js/site-data.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/course-pricing.css">
 </head>
 
 <body class="bg-background text-on-background font-inter" data-site-root="../">
@@ -43,7 +44,7 @@
          HERO SECTION
          Image: images/hero-kursus.jpg (classroom / students learning)
          ========================================================= -->
-    <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-primary" aria-label="Hero Kursus Bahasa Jepang">
+    <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-primary" aria-label="日本語教育">
       <img src="../images/hero-kursus.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/85"></div>
       <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
@@ -64,7 +65,7 @@
           <!-- TODO: Replace XXXXXXXXXX with real WhatsApp number -->
           <a href="student-card-apply.html" class="bg-secondary text-white px-8 py-4 rounded-full font-bold hover:bg-red-hover transition-all flex items-center gap-2">
             <span class="material-symbols-outlined" aria-hidden="true">chat</span>
-            Daftar Sekarang
+            受講を申し込む
           </a>
           <a href="#program" class="border border-white/40 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
             Lihat Program
@@ -150,7 +151,7 @@
             </div>
             <h3 class="font-noto font-bold text-primary mb-2">Dasar</h3>
             <p class="text-xs text-on-surface-variant leading-relaxed mb-4">Kanji dasar, percakapan, dan tata bahasa formal ringan</p>
-            <span class="inline-block bg-tertiary/10 text-tertiary text-xs font-bold px-3 py-1 rounded-full">Setelah N5</span>
+            <span class="inline-block bg-tertiary/10 text-tertiary text-xs font-bold px-3 py-1 rounded-full">N5修了後</span>
           </div>
 
           <!-- N3 -->
@@ -159,8 +160,8 @@
               <span class="text-xl font-noto font-black text-secondary">N3</span>
             </div>
             <h3 class="font-noto font-bold text-primary mb-2">Menengah</h3>
-            <p class="text-xs text-on-surface-variant leading-relaxed mb-4">Komunikasi kerja, membaca artikel, kanji tingkat menengah</p>
-            <span class="inline-block bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-full">Paling Populer</span>
+            <p class="text-xs text-on-surface-variant leading-relaxed mb-4">職場でのコミュニケーション、記事の読解、中級の漢字</p>
+            <span class="inline-block bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-full">人気のコース</span>
           </div>
 
           <!-- N2 -->
@@ -169,7 +170,7 @@
               <span class="text-xl font-noto font-black text-primary">N2</span>
             </div>
             <h3 class="font-noto font-bold text-primary mb-2">Lanjutan</h3>
-            <p class="text-xs text-on-surface-variant leading-relaxed mb-4">Teks kompleks, diskusi bisnis, media Jepang</p>
+            <p class="text-xs text-on-surface-variant leading-relaxed mb-4">複雑な文章の読解、ビジネスでの議論、日本のメディアの理解</p>
             <span class="inline-block bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full">Kelas privat  -  hubungi kami</span>
           </div>
 
@@ -190,97 +191,65 @@
     <!-- =========================================================
          LEVEL OF LEARNING + COURSES FEE (sumber: brosur)
          ========================================================= -->
-    <section class="py-xxl bg-bg-gray" aria-labelledby="level-heading">
-      <div class="container mx-auto max-w-[1200px] px-6">
-        <div class="text-center mb-16 fade-in">
-          <h2 id="level-heading" class="text-primary text-4xl font-noto font-bold mb-4">Tingkatan Level & Biaya Kursus</h2>
-          <p class="text-on-surface-variant max-w-xl mx-auto">12 level bertahap dari Shokyuu (dasar) hingga Chukyuu (menengah), dibayar per level yang diselesaikan.</p>
-        </div>
-
-        <div class="grid lg:grid-cols-5 gap-8">
-
-          <!-- Level of Learning table -->
-          <div class="lg:col-span-2 bg-white rounded-2xl border border-border-light overflow-hidden fade-in">
-            <div class="px-6 py-4 border-b border-border-light">
-              <h3 class="font-bold text-primary">Level of Learning <span class="text-on-surface-variant font-normal text-sm">(Tingkatan Level Belajar)</span></h3>
+    <section class="course-pricing" id="biaya" aria-labelledby="heading-biaya">
+      <div class="course-wrap">
+        <header class="intro">
+          <h2 id="heading-biaya">学習レベルと受講料金</h2>
+          <p>クラスの形式、受講者区分、JLPTレベルを選ぶと、受講費用の目安をご確認いただけます。</p>
+        </header>
+        <div class="pricing">
+          <div class="pricing-head">
+            <h3 id="judul-tarif">日本語コースの料金</h3>
+            <div class="filters">
+              <label>クラスの形式<select id="kelas"></select></label>
+              <label>受講者区分<select id="peserta"></select></label>
+              <label>JLPTレベル<select id="jlpt"><option>N5</option><option selected>N4</option></select></label>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead class="bg-primary text-white">
-                  <tr>
-                    <th class="px-6 py-3 text-left font-semibold">Level</th>
-                    <th class="px-6 py-3 text-left font-semibold">Unit</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-border-light">
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 12</td><td class="px-6 py-3 text-on-surface-variant">Bab 19 – 24</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 11</td><td class="px-6 py-3 text-on-surface-variant">Bab 13 – 18</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 10</td><td class="px-6 py-3 text-on-surface-variant">Bab 7 – 12</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 9</td><td class="px-6 py-3 text-on-surface-variant">Bab 1 – 6 (Chukyuu)</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 8</td><td class="px-6 py-3 text-on-surface-variant">Bab 44 – 50</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 7</td><td class="px-6 py-3 text-on-surface-variant">Bab 38 – 43</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 6</td><td class="px-6 py-3 text-on-surface-variant">Bab 32 – 37</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 5</td><td class="px-6 py-3 text-on-surface-variant">Bab 26 – 31</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 4</td><td class="px-6 py-3 text-on-surface-variant">Bab 19 – 25</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 3</td><td class="px-6 py-3 text-on-surface-variant">Bab 13 – 18</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 2</td><td class="px-6 py-3 text-on-surface-variant">Bab 7 – 12</td></tr>
-                  <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-3 font-bold text-primary">Level 1</td><td class="px-6 py-3 text-on-surface-variant">Bab 1 – 6 (Shokyuu)</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p id="ringkasan" class="meta" aria-live="polite"></p>
+            <p id="catatan-kelas-grup" class="meta" hidden>グループクラスの料金が1名分か1組分かは、お申し込み前にお問い合わせください。</p>
           </div>
-
-          <!-- Courses Fee: registration/guidebook/deposit + per-level fee -->
-          <div class="lg:col-span-3 flex flex-col gap-8">
-
-            <div class="grid sm:grid-cols-3 gap-4 fade-in">
-              <div class="bg-white rounded-xl border border-border-light p-5 text-center">
-                <p class="text-xs font-bold text-secondary uppercase tracking-label mb-2">Registration Fee <span class="block font-normal normal-case text-on-surface-variant">(Biaya Pendaftaran)</span></p>
-                <p class="text-2xl font-noto font-black text-primary">Rp 100.000</p>
-              </div>
-              <div class="bg-white rounded-xl border border-border-light p-5 text-center">
-                <p class="text-xs font-bold text-secondary uppercase tracking-label mb-2">Guidebook Cost <span class="block font-normal normal-case text-on-surface-variant">(Biaya Buku Panduan)</span></p>
-                <p class="text-2xl font-noto font-black text-primary">Rp 50.000</p>
-              </div>
-              <div class="bg-white rounded-xl border border-border-light p-5 text-center">
-                <p class="text-xs font-bold text-secondary uppercase tracking-label mb-2">Minimal Prepaid Fee <span class="block font-normal normal-case text-on-surface-variant">(Biaya Minimal Deposit)</span></p>
-                <p class="text-2xl font-noto font-black text-primary">10x Sesi</p>
-              </div>
+          <div id="estimasi" class="estimate" aria-live="polite">
+            <div>
+              <h4 id="judul-estimasi"></h4>
+              <output id="total-belajar" class="total" for="kelas peserta jlpt"></output>
+              <p>選択したレベルの全課、入会金、教材費を含みます。JLPT試験対策の料金は別途表示しています。</p>
             </div>
-
-            <div class="bg-white rounded-2xl border border-border-light overflow-hidden fade-in">
-              <div class="px-6 py-4 border-b border-border-light">
-                <h3 class="font-bold text-primary">Courses Fee <span class="text-on-surface-variant font-normal text-sm">(Biaya per Level / Sesi)</span></h3>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-sm">
-                  <thead class="bg-primary text-white">
-                    <tr>
-                      <th class="px-6 py-3 text-left font-semibold">JLPT</th>
-                      <th class="px-6 py-3 text-left font-semibold">Level</th>
-                      <th class="px-6 py-3 text-left font-semibold">Fee / Level / Sesi</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-border-light">
-                    <tr class="hover:bg-surface-container-low transition-colors"><td rowspan="7" class="px-6 py-2.5 font-bold text-tertiary align-middle bg-tertiary/5">N5</td><td class="px-6 py-2.5 text-on-surface-variant">1</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 80.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">2</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 85.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">3</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 90.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">4</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 95.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">5</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 100.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">6</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 105.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">7</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 110.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td rowspan="4" class="px-6 py-2.5 font-bold text-primary align-middle bg-primary/5">N4</td><td class="px-6 py-2.5 text-on-surface-variant">8</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 115.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">9</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 120.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">10</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 125.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 text-on-surface-variant">11</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 130.000</td></tr>
-                    <tr class="hover:bg-surface-container-low transition-colors"><td class="px-6 py-2.5 font-bold text-secondary align-middle bg-secondary/5">N3</td><td class="px-6 py-2.5 text-on-surface-variant">12</td><td class="px-6 py-2.5 text-on-surface-variant">Rp 135.000</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
+            <dl>
+              <div><dt id="label-subtotal"></dt><dd id="subtotal-level"></dd></div>
+              <div><dt>入会金</dt><dd data-fee="registration"></dd></div>
+              <div><dt>教材費</dt><dd data-fee="guidebook"></dd></div>
+            </dl>
           </div>
+          <div id="estimasi-bulanan" class="estimate" aria-live="polite" hidden>
+            <div>
+              <h4>月額コースの費用</h4>
+              <p>選択したレベルの受講費用は受講月数によって異なります。各課程の月額料金は表をご確認ください。</p>
+            </div>
+            <dl>
+              <div><dt>入会金</dt><dd data-fee="registration"></dd></div>
+              <div><dt>教材費</dt><dd data-fee="guidebook"></dd></div>
+            </dl>
+          </div>
+          <h3 id="judul-rincian" class="detail-title"></h3>
+          <table aria-labelledby="judul-rincian" aria-describedby="ringkasan catatan-kelas-grup">
+            <thead><tr><th scope="col">課程</th><th scope="col">学習範囲</th><th scope="col" id="satuan-tarif" class="module-rate">1回あたり</th><th scope="col" id="kolom-biaya-modul">課程の合計</th></tr></thead>
+            <tbody id="tarif"></tbody>
+          </table>
         </div>
+        <dl class="fees" aria-label="必須費用と初回のお支払い">
+          <div><dt>入会金（必須）</dt><dd data-fee="registration"></dd></div>
+          <div><dt>教材費（必須）</dt><dd data-fee="guidebook"></dd></div>
+          <div><dt>初回のお支払い</dt><dd>10回分以上</dd></div>
+        </dl>
+        <details>
+          <summary>全12レベルの学習範囲と1回あたりの料金を見る</summary>
+          <div class="reference">
+            <table aria-label="学習レベルと1回あたりの料金">
+              <thead><tr><th scope="col">レベル</th><th scope="col">学習範囲</th><th scope="col">JLPT</th><th scope="col">1回あたりの料金</th></tr></thead>
+              <tbody id="level"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -291,7 +260,7 @@
     <section class="py-xxl bg-white" aria-labelledby="kelas-kecil-heading">
       <div class="container mx-auto max-w-[1200px] px-6">
         <div class="text-center mb-16 fade-in">
-          <h2 id="kelas-kecil-heading" class="text-primary text-4xl font-noto font-bold mb-4">Kelas Kecil</h2>
+          <h2 id="kelas-kecil-heading" class="text-primary text-4xl font-noto font-bold mb-4">少人数レッスン（1回ごとの料金）</h2>
           <p class="text-on-surface-variant max-w-2xl mx-auto">Biaya Program Bahasa Jepang, Bahasa Indonesia, dan Bahasa Inggris untuk kelas kecil.</p>
         </div>
 
@@ -345,7 +314,7 @@
     <section class="py-xxl bg-bg-gray" aria-labelledby="kelas-reguler-heading">
       <div class="container mx-auto max-w-[1200px] px-6">
         <div class="text-center mb-16 fade-in">
-          <h2 id="kelas-reguler-heading" class="text-primary text-4xl font-noto font-bold mb-4">Kelas Reguler <span class="text-2xl text-on-surface-variant font-inter font-normal">(6–7 Orang)</span></h2>
+          <h2 id="kelas-reguler-heading" class="text-primary text-4xl font-noto font-bold mb-4">通常クラス・1回2時間 <span class="text-2xl text-on-surface-variant font-inter font-normal">（6〜7名）</span></h2>
           <p class="text-on-surface-variant max-w-2xl mx-auto">Biaya program bahasa Jepang kelas reguler menggunakan buku ajar Minna no Nihongo 1.</p>
         </div>
 
@@ -607,6 +576,20 @@
       </div>
     </section>
 
+    <section id="dokumentasi" class="course-gallery" aria-labelledby="judul-galeri">
+      <div class="course-wrap">
+        <h2 id="judul-galeri">授業の様子</h2>
+        <p class="gallery-hint">写真を選択すると拡大できます。</p>
+        <div class="gallery">
+          <button type="button"><img loading="lazy" src="../images/course-gallery/latihan-kelas.jpg" alt="受講者の練習問題を個別に指導する講師"></button>
+          <button type="button"><img loading="lazy" src="../images/course-gallery/suasana-kelas.jpg" alt="教室で学習に取り組む受講者"></button>
+          <button type="button"><img loading="lazy" src="../images/course-gallery/foto-bersama.jpg" alt="教室で撮影した受講者と講師の集合写真"></button>
+          <button type="button"><img loading="lazy" src="../images/course-gallery/pendampingan.jpg" alt="講師と受講者の個別レッスンの様子"></button>
+          <button type="button"><img loading="lazy" src="../images/course-gallery/peserta-dan-pengajar.jpg" alt="ホワイトボードの前で撮影した受講者と講師の集合写真"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- =========================================================
          ACHIEVEMENT  -  daftar program in-house/expatriat yang sudah
          berjalan (sumber: brosur)
@@ -687,7 +670,7 @@
     <!-- =========================================================
          CTA BANNER
          ========================================================= -->
-    <section class="py-xxl bg-primary" aria-label="Daftar kursus">
+    <section class="py-xxl bg-primary" aria-label="受講のお申し込み">
       <div class="container mx-auto max-w-[1200px] px-6 text-center">
         <h2 class="text-white text-4xl font-noto font-bold mb-6">Mulai Perjalanan Bahasa Jepang Anda</h2>
         <p class="text-surface-container-highest text-lg mb-10 max-w-xl mx-auto">
@@ -696,12 +679,24 @@
         <!-- TODO: Replace XXXXXXXXXX with real WhatsApp number -->
         <a href="student-card-apply.html" class="inline-flex items-center gap-3 bg-secondary text-white px-10 py-5 rounded-full font-bold hover:bg-red-hover transition-all">
           <span class="material-symbols-outlined" aria-hidden="true">chat</span>
-          Daftar via WhatsApp
+          WhatsAppで申し込む
         </a>
       </div>
     </section>
 
   </main>
+  <dialog class="course-photo-viewer" id="viewer" aria-labelledby="caption">
+    <form class="viewer-controls" method="dialog">
+      <span id="caption" aria-live="polite"></span>
+      <button autofocus>閉じる</button>
+    </form>
+    <img id="active-photo" alt="">
+    <div class="viewer-controls">
+      <button type="button" id="prev">前の写真</button>
+      <span id="counter"></span>
+      <button type="button" id="next">次の写真</button>
+    </div>
+  </dialog>
 
   <div id="site-footer"></div>
 
@@ -738,10 +733,10 @@
         return '<div class="text-center fade-in visible">'
           + '<div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-4 border-surface-container' + (imgSrc ? '' : ' flex items-center justify-center bg-surface-container') + '">'
           + (imgSrc
-              ? '<img src="' + esc(imgSrc) + '" alt="' + esc(t.imageAlt || t.name || '') + '" class="w-full h-full object-cover" loading="lazy">'
+              ? '<img src="' + esc(imgSrc) + '" alt="' + esc(t.name ? '講師 ' + t.name.replace(/\s+Sensei$/i, '') + 'の写真' : '講師の写真') + '" class="w-full h-full object-cover" loading="lazy">'
               : '<span class="material-symbols-outlined text-gray-300 text-3xl" aria-hidden="true">person</span>')
           + '</div>'
-          + '<h4 class="font-bold text-primary text-sm">' + esc(t.name || '') + '</h4>'
+          + '<h4 class="font-bold text-primary text-sm">' + esc((t.name || '').replace(/\s+Sensei$/i, ' 講師')) + '</h4>'
           + '<p class="text-xs text-on-surface-variant">' + esc(t.specialty || '') + '</p>'
           + '</div>';
       }).join('');
@@ -765,5 +760,6 @@
   <script src="../js/jp-static-copy.js"></script>
   <script src="../js/jp-header-loader.js?v=20260914-berita"></script>
 
+  <script src="../js/course-pricing.js"></script>
 </body>
 </html>

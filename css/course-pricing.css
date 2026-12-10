@@ -1,0 +1,160 @@
+.course-pricing,
+.course-gallery,
+.course-photo-viewer {
+  --course-paper: #f8f6f2;
+  --course-ink: #191714;
+  --course-muted: #615b53;
+  --course-line: #dad3c8;
+  --course-accent: #a32d21;
+  --course-dark: #242321;
+  color: var(--course-ink);
+}
+
+.course-pricing, .course-gallery {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  scroll-margin-top: 6rem;
+}
+.course-pricing { background: var(--course-paper); }
+.course-gallery { background: #eeebe5; }
+.course-wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.course-pricing .intro {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+.course-pricing h2, .course-gallery h2 {
+  font-family: "Noto Serif", "Yu Mincho", serif;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+.course-pricing .intro p, .course-pricing .meta, .course-pricing .estimate p,
+.course-gallery .gallery-hint { color: var(--course-muted); }
+.course-pricing .pricing { border-top: 3px solid var(--course-dark); background: #fff; }
+.course-pricing .pricing-head { padding: clamp(1rem, 3vw, 2rem); }
+.course-pricing .pricing-head h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+.course-pricing .filters { display: grid; grid-template-columns: 1.35fr 1fr .8fr; gap: .75rem; }
+.course-pricing label { display: grid; gap: .35rem; font-size: .875rem; font-weight: 650; }
+.course-pricing select {
+  min-width: 0;
+  min-height: 2.85rem;
+  width: 100%;
+  appearance: auto;
+  padding: .65rem .8rem;
+  border: 1px solid var(--course-line);
+  border-radius: .55rem;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.course-pricing select:hover { border-color: #a99f92; background-color: var(--course-paper); }
+.course-pricing select:focus-visible {
+  outline: 2px solid var(--course-accent);
+  outline-offset: 2px;
+}
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .course-pricing select, .course-pricing select::picker(select) { appearance: base-select; }
+  .course-pricing select { gap: .65rem; }
+  .course-pricing select::picker-icon {
+    color: var(--course-muted);
+    transition: rotate 170ms ease;
+  }
+  .course-pricing select:open::picker-icon { rotate: 180deg; }
+  .course-pricing select::picker(select) {
+    margin-block: .35rem;
+    padding: .25rem;
+    border: 1px solid var(--course-line);
+    border-radius: .65rem;
+    background: #fff;
+    box-shadow: 0 12px 28px #19171420;
+    font-size: .875rem;
+    opacity: 0;
+    transform: translateY(-.25rem);
+    transition: opacity 160ms ease, transform 160ms ease, display 160ms allow-discrete, overlay 160ms allow-discrete;
+  }
+  .course-pricing select:open::picker(select) { opacity: 1; transform: translateY(0); }
+  @starting-style {
+    .course-pricing select:open::picker(select) { opacity: 0; transform: translateY(-.25rem); }
+  }
+  .course-pricing select option { padding: .65rem .7rem; border-radius: .35rem; cursor: pointer; }
+  .course-pricing select option:checked { background: #f7ede9; color: #812418; font-weight: 650; }
+  .course-pricing select option:hover, .course-pricing select option:focus-visible { background: var(--course-paper); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-pricing select { transition: none; }
+  .course-pricing select::picker-icon, .course-pricing select::picker(select) { transition: none; }
+}
+.course-pricing .meta { font-size: .875rem; margin-top: .8rem; }
+.course-pricing .estimate {
+  margin: 0 clamp(.75rem, 3vw, 2rem) 1.5rem;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem 2rem;
+  background: var(--course-paper);
+  border-top: 2px solid var(--course-accent);
+}
+.course-pricing .estimate[hidden], .course-pricing .estimate [hidden] { display: none; }
+.course-pricing .estimate h4, .course-pricing .detail-title { font-size: 1rem; font-weight: 700; }
+.course-pricing .total {
+  display: block;
+  margin: .28rem 0 .55rem;
+  color: var(--course-accent);
+  font-size: clamp(1.55rem, 4vw, 2.8rem);
+  font-weight: 750;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.course-pricing .estimate p, .course-pricing .estimate dl { font-size: .875rem; }
+.course-pricing .estimate dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
+  padding-block: .3rem;
+  border-bottom: 1px solid var(--course-line);
+}
+.course-pricing .estimate dd { white-space: nowrap; font-weight: 650; }
+.course-pricing .detail-title { margin: 0 clamp(.75rem, 3vw, 2rem) .5rem; }
+.course-pricing table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.course-pricing th, .course-pricing td {
+  padding: .65rem clamp(.55rem, 2.5vw, 1.5rem);
+  border-bottom: 1px solid var(--course-line);
+}
+.course-pricing thead th { background: var(--course-dark); color: #fff; }
+.course-pricing tbody tr:nth-child(even) { background: #faf8f5; }
+.course-pricing tr > :last-child { text-align: right; }
+.course-pricing td:last-child { color: var(--course-accent); font-weight: 700; white-space: nowrap; }
+.course-pricing .module-rate { text-align: right; white-space: nowrap; }
+.course-pricing .module-sessions { display: block; color: var(--course-muted); font-size: .8em; }
+.course-pricing .fees { display: flex; flex-wrap: wrap; gap: .75rem 1.7rem; margin-top: 1.25rem; }
+.course-pricing .fees dt { color: var(--course-muted); font-size: .85rem; }
+.course-pricing .fees dd { font-weight: 650; }
+.course-pricing details { margin-top: 1.3rem; border-block: 1px solid var(--course-line); }
+.course-pricing summary { padding-block: 1rem; cursor: pointer; font-weight: 650; }
+.course-pricing .reference { padding-bottom: 1.2rem; }
+.course-gallery .gallery-hint { margin: .55rem 0 1.3rem; }
+.course-gallery .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.course-gallery button { position: relative; width: 100%; overflow: hidden; aspect-ratio: 724 / 441; }
+.course-gallery button:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.course-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.course-photo-viewer { width: min(100% - 1.5rem, 54rem); max-height: calc(100dvh - 1.5rem); margin: auto; background: var(--course-dark); color: #fff; }
+.course-photo-viewer::backdrop { background: #171615cf; }
+.course-photo-viewer img { width: 100%; max-height: 68dvh; object-fit: contain; }
+.course-photo-viewer .viewer-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; }
+.course-photo-viewer button { padding: .35rem .6rem; border: 1px solid #a19b93; }
+.course-photo-viewer :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .course-pricing .intro, .course-pricing .estimate { grid-template-columns: 1fr; }
+  .course-pricing .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-pricing .filters label:first-child { grid-column: 1 / -1; }
+  .course-pricing .pricing table { font-size: clamp(.75rem, 3.2vw, .875rem); }
+  .course-pricing .pricing :is(th, td) { padding-inline: .4rem; }
+  .course-pricing .reference :is(th, td) { padding: .55rem .42rem; font-size: .8rem; }
+  .course-gallery .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .course-gallery button:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 724 / 441; }
+}
